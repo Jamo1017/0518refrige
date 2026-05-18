@@ -4,39 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>冰水主機壓縮機檢修順序互動系統</title>
-    <!-- 引入 Tailwind CSS 與 FontAwesome 圖標 -->
     <script src="https://tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
     <div class="max-w-4xl mx-auto px-4 py-8">
-        <!-- 標題 -->
         <header class="text-center mb-10">
             <h1 class="text-3xl font-black text-slate-900 mb-2"><i class="fa-solid fa-screwdriver-wrench text-blue-600 mr-2"></i>冰水主機壓縮機檢修順序系統</h1>
             <p class="text-slate-500 text-sm">請選擇壓縮機形式以查看標準檢修步驟與注意事項</p>
         </header>
 
-        <!-- 選單切換按鈕 -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" id="tab-container">
-            <!-- 由 JavaScript 動態渲染 -->
-        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" id="tab-container"></div>
 
-        <!-- 步驟內容顯示區 -->
         <main class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 md:p-8">
-            <div id="content-area">
-                <!-- 由 JavaScript 動態渲染 -->
-            </div>
+            <div id="content-area"></div>
         </main>
     </div>
 
     <script>
-        // 檢修資料庫
         const data = {
             scroll: {
                 title: "渦卷式壓縮機 (Scroll)",
                 icon: "fa-circle-notch",
-                color: "blue",
                 desc: "結構緊湊，多為全密閉式。核心檢修邏輯為「先電氣、後外圍、不行就換新」。",
                 steps: [
                     { t: "斷電安全檢查", d: "確實執行上鎖掛牌（LOTO），使用三相電表量測並確認無殘留電壓。" },
@@ -49,7 +39,6 @@
             screw: {
                 title: "螺旋式壓縮機 (Screw)",
                 icon: "fa-gears",
-                color: "emerald",
                 desc: "屬於半密閉式。檢修核心在於「油系統與容量調節閥」。",
                 steps: [
                     { t: "外觀與漏點檢查", d: "巡視機體本體、法蘭接頭與冷凍油管路，確認是否有油漬與冷媒滲漏痕跡。" },
@@ -62,7 +51,6 @@
             centrifugal: {
                 title: "離心式壓縮機 (Centrifugal)",
                 icon: "fa-rocket",
-                color: "purple",
                 desc: "大型高速運轉設備。檢修順序高度依賴「傳感器數據與油溫控制」。",
                 steps: [
                     { t: "控制面板數據分析", d: "讀取微電腦歷史故障碼、運轉時數、導葉開度與各節點溫壓數據。" },
@@ -75,8 +63,7 @@
             reciprocating: {
                 title: "往復式壓縮機 (Reciprocating)",
                 icon: "fa-building",
-                color: "amber",
-                desc: "機械活動零件最多。檢修順序着重在「閥片與汽缸氣密」。",
+                desc: "機械活動零件最多。檢修順序著重在「閥片與汽缸氣密」。",
                 steps: [
                     { t: "外部洩漏與緊固", d: "檢查汽缸頭、曲軸箱墊片是否滲油，並重新緊固所有鬆動螺絲。" },
                     { t: "電氣控制與保護", d: "量測馬達線圈，並測試高低壓開關、油壓安全開關等安全保護連鎖迴路。" },
@@ -89,13 +76,11 @@
 
         let currentTab = 'scroll';
 
-        // 渲染頁面函數
         function render() {
             const tabContainer = document.getElementById('tab-container');
             const contentArea = document.getElementById('content-area');
             const activeData = data[currentTab];
 
-            // 1. 渲染 Tabs
             tabContainer.innerHTML = Object.keys(data).map(key => {
                 const item = data[key];
                 const isActive = key === currentTab;
@@ -110,7 +95,6 @@
                 `;
             }).join('');
 
-            // 2. 渲染內容
             contentArea.innerHTML = `
                 <div class="flex items-center gap-3 mb-3">
                     <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 text-slate-800 text-lg">
@@ -141,7 +125,6 @@
             render();
         }
 
-        // 初始化渲染
         render();
     </script>
 </body>
