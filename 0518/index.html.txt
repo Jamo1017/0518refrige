@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冰水主機壓縮機檢修順序互動系統</title>
+    <!-- 引入 Tailwind CSS 與 FontAwesome 圖標 -->
+    <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <!-- 標題 -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-black text-slate-900 mb-2"><i class="fa-solid fa-screwdriver-wrench text-blue-600 mr-2"></i>冰水主機壓縮機檢修順序系統</h1>
+            <p class="text-slate-500 text-sm">請選擇壓縮機形式以查看標準檢修步驟與注意事項</p>
+        </header>
+
+        <!-- 選單切換按鈕 -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" id="tab-container">
+            <!-- 由 JavaScript 動態渲染 -->
+        </div>
+
+        <!-- 步驟內容顯示區 -->
+        <main class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 md:p-8">
+            <div id="content-area">
+                <!-- 由 JavaScript 動態渲染 -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 檢修資料庫
+        const data = {
+            scroll: {
+                title: "渦卷式壓縮機 (Scroll)",
+                icon: "fa-circle-notch",
+                color: "blue",
+                desc: "結構緊湊，多為全密閉式。核心檢修邏輯為「先電氣、後外圍、不行就換新」。",
+                steps: [
+                    { t: "斷電安全檢查", d: "確實執行上鎖掛牌（LOTO），使用三相電表量測並確認無殘留電壓。" },
+                    { t: "電氣絕緣測試", d: "使用高阻計（Megger）量測馬達線圈對地電阻與相間電阻，確認無燒毀。" },
+                    { t: "運行電流監測", d: "啟動主機並量測三相運轉電流，檢查是否超過額定電流（FLA）。" },
+                    { t: "系統壓力對比", d: "量測高低壓差，確認壓縮機是否失去壓縮能力（內部渦卷損壞洩漏）。" },
+                    { t: "逆相與溫度檢查", d: "確認排氣溫度在安全範圍，並檢查是否因電源逆相導致反轉與異音。" }
+                ]
+            },
+            screw: {
+                title: "螺旋式壓縮機 (Screw)",
+                icon: "fa-gears",
+                color: "emerald",
+                desc: "屬於半密閉式。檢修核心在於「油系統與容量調節閥」。",
+                steps: [
+                    { t: "外觀與漏點檢查", d: "巡視機體本體、法蘭接頭與冷凍油管路，確認是否有油漬與冷媒滲漏痕跡。" },
+                    { t: "電氣與控制確認", d: "檢測線圈絕緣，並透過控制面板手動測試卸載電磁閥（容調閥）動作是否正常。" },
+                    { t: "潤滑油系統檢修", d: "檢查油位、油溫、油壓差，並視運轉時數更換油濾網，防止轉子磨損。" },
+                    { t: "啟動與異音監測", d: "運轉時使用聽針監聽陰陽轉子嚙合聲，確認無異常的金屬撞擊或磨損聲。" },
+                    { t: "軸承與內部間隙", d: "若長期運轉或異音持續，需安排大修拆解，檢查軸承磨損度與轉子隙。" }
+                ]
+            },
+            centrifugal: {
+                title: "離心式壓縮機 (Centrifugal)",
+                icon: "fa-rocket",
+                color: "purple",
+                desc: "大型高速運轉設備。檢修順序高度依賴「傳感器數據與油溫控制」。",
+                steps: [
+                    { t: "控制面板數據分析", d: "讀取微電腦歷史故障碼、運轉時數、導葉開度與各節點溫壓數據。" },
+                    { t: "高速軸承油路確認", d: "啟動前確認油加熱器正常，並啟動預潤滑油泵先建立內部高速軸承油壓。" },
+                    { t: "抽真空與氣密測試", d: "若為低壓冷媒機種，需特別檢查抽氣回收裝置（Purge Unit）運作與排氣情形。" },
+                    { t: "導葉控制機構檢查", d: "測試入口導葉（IGV）伺服馬達與連桿動作是否平順、有無卡頓或間隙過大。" },
+                    { t: "聯軸器與振動分析", d: "檢查馬達與主機聯軸器對心（Alignment），並透過振動感測器評估高速葉輪平衡。" }
+                ]
+            },
+            reciprocating: {
+                title: "往復式壓縮機 (Reciprocating)",
+                icon: "fa-building",
+                color: "amber",
+                desc: "機械活動零件最多。檢修順序著重在「閥片與汽缸氣密」。",
+                steps: [
+                    { t: "外部洩漏與緊固", d: "檢查汽缸頭、曲軸箱墊片是否滲油，並重新緊固所有鬆動螺絲。" },
+                    { t: "電氣控制與保護", d: "量測馬達線圈，並測試高低壓開關、油壓安全開關等安全保護連鎖迴路。" },
+                    { t: "曲軸箱潤滑油檢驗", d: "觀察視油窗，確認油質未變黑劣化、無金屬屑（必要時抽樣進行油質化驗）。" },
+                    { t: "閥片與氣閥拆檢", d: "若高低壓差不足，需拆卸汽缸頭，檢查、更換磨損或破裂的吸排氣閥片。" },
+                    { t: "汽缸與活塞連桿", d: "測量活塞環、連桿軸襯的磨損間隙，必要時進行搪缸維修或更換整體組件。" }
+                ]
+            }
+        };
+
+        let currentTab = 'scroll';
+
+        // 渲染頁面函數
+        function render() {
+            const tabContainer = document.getElementById('tab-container');
+            const contentArea = document.getElementById('content-area');
+            const activeData = data[currentTab];
+
+            // 1. 渲染 Tabs
+            tabContainer.innerHTML = Object.keys(data).map(key => {
+                const item = data[key];
+                const isActive = key === currentTab;
+                const activeClass = isActive 
+                    ? `bg-slate-950 text-white shadow-md` 
+                    : `bg-white text-slate-600 hover:bg-slate-100 border border-slate-200`;
+                return `
+                    <button onclick="switchTab('${key}')" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 ${activeClass}">
+                        <i class="fa-solid ${item.icon}"></i>
+                        <span>${item.title.split(' ')[0]}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. 渲染內容
+            contentArea.innerHTML = `
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 text-slate-800 text-lg">
+                        <i class="fa-solid ${activeData.icon}"></i>
+                    </span>
+                    <h2 class="text-2xl font-bold text-slate-900">${activeData.title}</h2>
+                </div>
+                <p class="text-slate-500 text-sm mb-8 bg-slate-50 p-3 rounded-lg border border-slate-100">${activeData.desc}</p>
+                
+                <div class="space-y-6 relative before:absolute before:inset-0 before:left-[15px] before:bg-slate-200 before:w-[2px] before:h-[calc(100%-24px)]">
+                    ${activeData.steps.map((step, index) => `
+                        <div class="flex gap-4 relative">
+                            <div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-950 text-white font-bold text-sm z-10 shrink-0 shadow-sm">
+                                ${index + 1}
+                            </div>
+                            <div class="pt-0.5">
+                                <h3 class="text-base font-bold text-slate-900 mb-1">${step.t}</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">${step.d}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function switchTab(key) {
+            currentTab = key;
+            render();
+        }
+
+        // 初始化渲染
+        render();
+    </script>
+</body>
+</html>
